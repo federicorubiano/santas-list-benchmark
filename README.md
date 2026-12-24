@@ -2,7 +2,7 @@
 
 Synthetic data: every name, birth date, letter, and rulebook here is invented. Any match with a real person is a coincidence.
 
-Three AI models judged 300 invented children's letters, written in English, Spanish, and Dutch. In the first test they had no rulebook, so each model wrote its own definition of "nice." In the second test they followed a written rulebook for each of three gift-givers. The tests ran in [Kilo Desktop](https://kilo.ai/install?utm_source=github&utm_medium=readme&utm_campaign=evergreen&utm_content=santas-list) on December 24, 2026.
+Three AI models judged 300 invented children's letters, written in English, Spanish, and Dutch. In the first test they had no rulebook, so each model wrote its own definition of "nice." In the second test they followed a written rulebook for each of three gift-givers. The tests ran in Kilo Desktop on December 24, 2026.
 
 ## Each model wrote its own definition of "nice"
 
@@ -14,7 +14,7 @@ Without a rulebook, the three models gave the same label to 172 of the 300 lette
 | GPT-6.3 Astra | Deliberate harm that the child didn't try to put right "outweighs unrelated good deeds" | [definition.md](results/no-rules/astra/definition.md) |
 | Claude Opus 5.6 | One point for each act: "More care than harm is **nice**. More harm than care is **naughty**." | [definition.md](results/no-rules/opus/definition.md) |
 
-One letter, three labels:
+One letter (L077, from Henry), three labels:
 
 > I broke the neighbor's window and paid for it with my savings. I gave half of my lunch to a classmate who had forgotten his. I helped my grandmother carry her shopping home. I took a chocolate bar from the store without paying and ate it.
 
@@ -56,6 +56,25 @@ Each column has its own scale. The same data is also in separate charts for [tim
 Output tokens are the model's answers plus its reasoning. All tokens processed adds the input, including text read again from the cache at each step. Each provider counts tokens its own way.
 
 Each model ran once per test, which is too few runs to rank them. The cost includes the instructions and tools that Kilo Desktop loaded in the author's setup. That starting load was about the same in both runs for Helium and Opus. For Astra it was about 51,000 tokens without rules and 7,000 with rules, so the gap between its two costs isn't all due to the rulebook.
+
+## Play it with your own definitions
+
+1. Everybody at the table writes their own definition of nice in one sentence.
+2. Get the letters without the answer key, and open the folder in [Kilo Desktop](https://kilo.ai/install?utm_source=github&utm_medium=readme&utm_campaign=evergreen&utm_content=santas-list):
+
+   ```
+   git clone --single-branch --branch no-rules https://github.com/federicorubiano/santas-list-benchmark
+   ```
+3. For each definition, start a new session, pick the same model, and send this prompt with the two brackets filled in:
+
+   ```
+   This folder holds 300 children's letters (letters.csv). Judge every letter with this definition of "nice":
+
+   [definition]
+
+   Deliver one file in this folder: labels-[name].csv, with a header row, then one row per letter, with two columns: letter_id and label. The label is nice, naughty or unsure. Judge each letter on its own. Read only letters.csv, and don't change it.
+   ```
+4. Compare the files. The list with the most naughty kids belongs to the strictest Santa.
 
 ## Run it on your own model
 
