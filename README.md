@@ -40,9 +40,9 @@ With rules, a row is right when the gift-giver, label, status, and gift all matc
 
 ## Time, tokens, and cost
 
-![Scorecard of time, tokens, and cost for each model, without and with the rulebook. Astra had the lowest time and tokens, Helium had the lowest cost, and Opus had the highest of all three](images/time-tokens-cost.png)
+![Bar chart of the cost of each run, with its time and output tokens, for each model without and with the rulebook](images/time-tokens-cost.png)
 
-A star marks the lowest number in each column, and red marks the highest. Tokens in the chart are output tokens.
+Bar length is the cost of the run. The labels add its time and output tokens.
 
 | Model | Test | Time | Output tokens | All tokens processed | Cost |
 |---|---|---|---|---|---|
