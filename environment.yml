@@ -1,0 +1,9 @@
+name: santas-list
+channels:
+  - https://repo.anaconda.com/pkgs/main
+dependencies:
+  - python
+  - ipykernel
+  - pandas
+  - matplotlib
+  - scikit-learn

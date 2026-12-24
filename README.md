@@ -57,15 +57,22 @@ Output tokens are the model's answers plus its reasoning. All tokens processed a
 
 Each model ran once per test, which is too few runs to rank them. The cost includes the instructions and tools that Kilo Desktop loaded in the author's setup. That starting load was about the same in both runs for Helium and Opus. For Astra it was about 51,000 tokens without rules and 7,000 with rules, so the gap between its two costs isn't all due to the rulebook.
 
+## Open it in Kilo Desktop
+
+1. Install [Kilo Desktop](https://kilo.ai/install?utm_source=github&utm_medium=readme&utm_campaign=evergreen&utm_content=santas-list) and sign in.
+2. On the New Session page, choose **New workspace**, then **Git URL**, and paste:
+
+   ```
+   https://github.com/federicorubiano/santas-list-benchmark.git
+   ```
+3. Name the workspace and choose **Create workspace**.
+
+From here you can play with your own definitions or run the notebook.
+
 ## Play it with your own definitions
 
 1. Everybody at the table writes their own definition of nice in one sentence.
-2. Get the letters without the answer key, and open the folder in [Kilo Desktop](https://kilo.ai/install?utm_source=github&utm_medium=readme&utm_campaign=evergreen&utm_content=santas-list):
-
-   ```
-   git clone --single-branch --branch no-rules https://github.com/federicorubiano/santas-list-benchmark
-   ```
-3. For each definition, start a new session, pick the same model, and send this prompt with the two brackets filled in:
+2. For each definition, start a new session in the workspace, pick the same model, and send this prompt with the two brackets filled in:
 
    ```
    This folder holds 300 children's letters (letters.csv). Judge every letter with this definition of "nice":
@@ -74,7 +81,29 @@ Each model ran once per test, which is too few runs to rank them. The cost inclu
 
    Deliver one file in this folder: labels-[name].csv, with a header row, then one row per letter, with two columns: letter_id and label. The label is nice, naughty or unsure. Judge each letter on its own. Read only letters.csv, and don't change it.
    ```
-4. Compare the files. The list with the most naughty kids belongs to the strictest Santa.
+3. Compare the files. The list with the most naughty kids belongs to the strictest Santa.
+
+## Run the notebook
+
+In Kilo Desktop:
+
+1. Open **Files** in the workspace and select `santas_list_benchmark.ipynb`.
+2. If Kilo asks about the environment, approve the one in this folder. `environment.yml` lists the packages, all from Anaconda's main channel.
+3. Restart and run all cells from the notebook toolbar. The first run can take a few minutes while the packages install.
+
+The first cell should print "300 letters, judged without rules by: Gemini Helium, GPT-6.3 Astra, Claude Opus 5.6."
+
+With conda and any other notebook editor:
+
+```
+git clone https://github.com/federicorubiano/santas-list-benchmark
+cd santas-list-benchmark
+conda env create -f environment.yml
+```
+
+Then open the notebook and choose the `santas-list` environment as its kernel.
+
+If a cell says `No module named 'sklearn'`, add the package `scikit-learn` to the environment, restart the kernel, and run all cells.
 
 ## Run it on your own model
 
@@ -100,9 +129,8 @@ Each model ran once per test, which is too few runs to rank them. The cost inclu
 | `acts.csv` | What each child did, counted from the letter |
 | `results/` | Each model's output, plus the time, tokens, and cost of each run (`runs.csv`) |
 | `santas_list_benchmark.ipynb` | The analysis: each model's definition, where the models agree, a decision tree of each model's labels, and a cell where you set your own rules |
+| `environment.yml` | The packages the notebook needs |
 | `make_test.py` | Rebuilds the letters and the answer key from a fixed seed |
-
-The notebook needs `pandas`, `matplotlib`, and `scikit-learn`.
 
 ## Method
 
