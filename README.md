@@ -40,9 +40,11 @@ With rules, a row is right when the gift-giver, label, status, and gift all matc
 
 ## Time, tokens, and cost
 
-![Bar chart of the cost of each run, with its time and output tokens, for each model without and with the rulebook](images/time-tokens-cost.png)
+![Bar chart of the cost of each run, for each model without and with the rulebook](images/cost-per-run.png)
 
-Bar length is the cost of the run. The labels add its time and output tokens.
+![Bar chart of the time of each run, for each model without and with the rulebook](images/time-per-run.png)
+
+![Bar chart of the output tokens of each run, for each model without and with the rulebook](images/tokens-per-run.png)
 
 | Model | Test | Time | Output tokens | All tokens processed | Cost |
 |---|---|---|---|---|---|
