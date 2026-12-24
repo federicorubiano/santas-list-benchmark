@@ -1,0 +1,7 @@
+model,test,effort,minutes,cost_usd,output_tokens,reasoning_tokens,input_tokens,cache_write_tokens,cache_read_tokens,first_request_tokens
+Gemini Helium,no-rules,xHigh,3.88,0.60,15786,17908,163227,0,1331345,62907
+Gemini Helium,with-rules,xHigh,2.53,0.46,11236,10311,149715,0,1024407,62679
+GPT-6.3 Astra,no-rules,Max,2.93,1.86,4588,7605,42,100769,922251,50828
+GPT-6.3 Astra,with-rules,Max,1.93,1.22,9997,1596,27,64680,270595,7238
+Claude Opus 5.6,no-rules,Max,9.97,2.80,10217,60258,181,219194,1466741,95385
+Claude Opus 5.6,with-rules,Max,5.32,2.23,20929,19638,181,222640,1516424,94670
