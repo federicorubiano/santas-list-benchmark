@@ -2,7 +2,7 @@
 
 Synthetic data: every name, birth date, letter, and rulebook here is invented. Any match with a real person is a coincidence.
 
-Three AI models judged 300 invented children's letters, written in English, Spanish, and Dutch. In the first test they had no rulebook, so each model wrote its own definition of "nice." In the second test they followed a written rulebook for each of three gift-givers. The tests ran in [Kilo Desktop](https://kilo.ai/install) on December 24, 2026.
+Three AI models judged 300 invented children's letters, written in English, Spanish, and Dutch. In the first test they had no rulebook, so each model wrote its own definition of "nice." In the second test they followed a written rulebook for each of three gift-givers. The tests ran in [Kilo Desktop](https://kilo.ai/install?utm_source=github&utm_medium=readme&utm_campaign=evergreen&utm_content=santas-list) on December 24, 2026.
 
 ## Each model wrote its own definition of "nice"
 
